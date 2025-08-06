@@ -1,0 +1,101 @@
+TransactionID,TransactionDate,CustomerName,Product,Category,Region,Quantity,TotalCost,PricePerUnit,TotalPrice,NetRevenue
+TXN0001,2024-11-13,Ahmed Ali,Table,Furniture,North,3,24.69,9.66,28.98,4.29
+TXN0002,2024-06-05,John Smith,Shirt,Clothing,Central,9,355.97,66.14,595.26,239.29
+TXN0003,2024-05-25,John Smith,Doll,Toys,South,2,69.3,63.82,127.64,58.34
+TXN0004,2024-07-24,Emily Johnson,Hat,Clothing,Central,9,52.51,9.17,82.53,30.02
+TXN0005,2024-05-24,Emily Johnson,Doll,Toys,South,9,447.38,70.25,632.25,184.87
+TXN0006,2024-07-20,Sophia White,Cabinet,Furniture,South,6,387.22,113.92,683.52,296.3
+TXN0007,2024-02-06,Sophia White,Hat,Clothing,East,1,126.76,160.81,160.81,34.05
+TXN0008,2024-09-17,John Smith,Smartphone,Electronics,East,17,517.15,57.86,983.62,466.47
+TXN0009,2024-02-24,Ahmed Ali,Bread,Food,East,5,647.33,206.81,1034.05,386.72
+TXN0010,2024-03-08,Maria Garcia,Table,Furniture,South,19,4468.42,330.99,6288.81,1820.39
+TXN0011,2024-03-20,Ahmed Ali,Jacket,Clothing,East,20,4543.82,345.81,6916.2,2372.38
+TXN0012,2024-06-16,Chen Wei,Vegetables,Food,Central,2,452.69,387.36,774.72,322.03
+TXN0013,2024-03-31,Sophia White,Laptop,Electronics,Central,18,2478.59,173.59,3124.62,646.03
+TXN0014,2024-08-02,Ahmed Ali,Milk,Food,West,7,478.37,84.26,589.82,111.45
+TXN0015,2024-05-10,Abdullah Adly,Shoes,Clothing,Central,3,492.87,202.83,608.49,115.62
+TXN0016,2024-11-21,Emily Johnson,Hat,Clothing,South,13,462.35,67.33,875.29,412.94
+TXN0017,2024-04-23,Sophia White,Monitor,Electronics,West,6,542.16,106.59,639.54,97.38
+TXN0018,2024-09-28,Chen Wei,Shirt,Clothing,South,18,4934.01,363.85,6549.3,1615.29
+TXN0019,2024-11-26,Jane Doe,Jacket,Clothing,Central,17,896.51,89.75,1525.75,629.24
+TXN0020,2024-12-03,Abdullah Adly,Laptop,Electronics,East,5,434.85,122.55,612.75,177.9
+TXN0021,2024-07-10,Olivia Brown,Monitor,Electronics,South,2,525.02,387.91,775.82,250.8
+TXN0022,2025-01-04,Olivia Brown,Pants,Clothing,North,18,363.34,25.04,450.72,87.38
+TXN0023,2024-10-11,Ahmed Ali,Smartphone,Electronics,North,13,3203.84,293.01,3809.13,605.29
+TXN0024,2024-06-08,Ahmed Ali,Pants,Clothing,Central,3,1155.06,453.72,1361.16,206.1
+TXN0025,2024-11-03,David Lee,Headphones,Electronics,East,1,26.03,36.08,36.08,10.05
+TXN0026,2024-01-21,John Smith,Shoes,Clothing,Central,1,218.62,244.3,244.3,25.68
+TXN0027,2024-06-21,Chen Wei,Hat,Clothing,Central,13,1435.41,197.84,2571.92,1136.51
+TXN0028,2024-07-07,Jane Doe,Doll,Toys,East,19,2847.64,235.46,4473.74,1626.1
+TXN0029,2024-03-12,Olivia Brown,Doll,Toys,East,3,1025.83,420.63,1261.89,236.06
+TXN0030,2024-12-14,Jane Doe,Board Game,Toys,Central,16,1391.68,131.09,2097.44,705.76
+TXN0031,2024-10-23,Sophia White,Puzzle,Toys,North,15,1169.97,113.77,1706.55,536.58
+TXN0032,2024-03-08,David Lee,Laptop,Electronics,North,4,1458.08,414.04,1656.16,198.08
+TXN0033,2024-11-21,Emily Johnson,Bed,Furniture,West,19,6896.24,434.68,8258.92,1362.68
+TXN0034,2024-02-08,Olivia Brown,Tablet,Electronics,Central,6,1337.68,371.33,2227.98,890.3
+TXN0035,2024-03-15,Emily Johnson,Pants,Clothing,Central,19,7715.19,499.15,9483.85,1768.66
+TXN0036,2024-07-03,David Lee,Doll,Toys,West,11,1660.36,289.64,3186.04,1525.68
+TXN0037,2024-02-04,Olivia Brown,Board Game,Toys,South,9,1915.3,313.87,2824.83,909.53
+TXN0038,2024-11-13,Sophia White,Jacket,Clothing,Central,14,3152.27,342.84,4799.76,1647.49
+TXN0039,2024-02-16,Jane Doe,Board Game,Toys,East,1,34.77,51.22,51.22,16.45
+TXN0040,2024-07-09,Sophia White,Chair,Furniture,South,16,3871.97,367.92,5886.72,2014.75
+TXN0041,2024-11-30,Chen Wei,Shoes,Clothing,West,18,3634.23,237.8,4280.4,646.17
+TXN0042,2024-02-19,Olivia Brown,Headphones,Electronics,East,15,2381.87,209.6,3144.0,762.13
+TXN0043,2024-03-14,John Smith,Doll,Toys,West,2,535.36,367.79,735.58,200.22
+TXN0044,2024-12-10,Emily Johnson,Fruits,Food,Central,8,2458.53,483.04,3864.32,1405.79
+TXN0045,2024-02-08,Sophia White,Chair,Furniture,West,9,807.57,147.28,1325.52,517.95
+TXN0046,2024-07-01,Ahmed Ali,Action Figure,Toys,West,14,4938.99,457.11,6399.54,1460.55
+TXN0047,2024-02-01,Emily Johnson,Bed,Furniture,West,15,2172.42,209.89,3148.35,975.93
+TXN0048,2024-09-03,Olivia Brown,Chair,Furniture,South,6,1600.53,340.66,2043.96,443.43
+TXN0049,2024-01-25,Jane Doe,Bread,Food,West,18,5749.45,362.99,6533.82,784.37
+TXN0050,2024-08-30,Maria Garcia,Shoes,Clothing,Central,8,3344.42,499.82,3998.56,654.14
+TXN0051,2024-03-01,Maria Garcia,Shirt,Clothing,North,18,976.61,92.83,1670.94,694.33
+TXN0052,2024-05-14,David Lee,Laptop,Electronics,North,7,2130.33,455.15,3186.05,1055.72
+TXN0053,2024-10-31,Chen Wei,Headphones,Electronics,South,7,1827.72,441.55,3090.85,1263.13
+TXN0054,2024-02-01,Abdullah Adly,Chair,Furniture,Central,5,1676.77,397.46,1987.3,310.53
+TXN0055,2024-05-06,Emily Johnson,Monitor,Electronics,North,11,2624.66,409.63,4505.93,1881.27
+TXN0056,2024-03-01,Emily Johnson,Eggs,Food,Central,17,5607.78,372.66,6335.22,727.44
+TXN0057,2024-03-08,Maria Garcia,Shirt,Clothing,Central,15,1429.99,132.88,1993.2,563.21
+TXN0058,2024-01-29,Olivia Brown,Shoes,Clothing,North,4,1064.75,411.48,1645.92,581.17
+TXN0059,2024-06-14,Emily Johnson,Chair,Furniture,East,7,19.71,5.48,38.36,18.65
+TXN0060,2024-07-06,Abdullah Adly,Table,Furniture,South,7,1645.66,395.75,2770.25,1124.59
+TXN0061,2024-04-05,Ahmed Ali,Shirt,Clothing,North,5,22.15,6.01,30.05,7.9
+TXN0062,2024-06-27,John Smith,Headphones,Electronics,North,11,1335.79,219.38,2413.18,1077.39
+TXN0063,2024-03-24,Maria Garcia,Shirt,Clothing,West,1,31.57,47.5,47.5,15.93
+TXN0064,2024-10-03,Jane Doe,Cabinet,Furniture,North,7,2695.66,483.14,3381.98,686.32
+TXN0065,2024-07-22,Abdullah Adly,Shoes,Clothing,Central,11,2068.75,238.3,2621.3,552.55
+TXN0066,2024-02-21,David Lee,Bread,Food,West,2,183.29,140.34,280.68,97.39
+TXN0067,2024-07-12,Maria Garcia,Tablet,Electronics,Central,10,328.66,60.41,604.1,275.44
+TXN0068,2024-10-02,Ahmed Ali,Hat,Clothing,South,17,3476.89,389.28,6617.76,3140.87
+TXN0069,2024-02-20,Abdullah Adly,Fruits,Food,South,16,342.98,24.91,398.56,55.58
+TXN0070,2024-01-24,David Lee,Vegetables,Food,North,11,1020.52,109.02,1199.22,178.7
+TXN0071,2024-11-01,Maria Garcia,Chair,Furniture,Central,4,301.6,107.4,429.6,128.0
+TXN0072,2024-10-18,David Lee,Eggs,Food,South,2,379.5,345.34,690.68,311.18
+TXN0073,2024-09-26,Chen Wei,Bed,Furniture,Central,11,2173.75,345.13,3796.43,1622.68
+TXN0074,2024-02-22,Maria Garcia,Tablet,Electronics,South,8,1661.89,294.25,2354.0,692.11
+TXN0075,2024-11-10,Maria Garcia,Chair,Furniture,Central,8,1661.32,322.07,2576.56,915.24
+TXN0076,2024-11-06,Sophia White,Milk,Food,West,17,929.39,86.44,1469.48,540.09
+TXN0077,2024-03-25,Maria Garcia,Bread,Food,South,12,606.57,100.62,1207.44,600.87
+TXN0078,2024-02-08,Olivia Brown,Puzzle,Toys,West,13,1221.12,128.03,1664.39,443.27
+TXN0079,2024-10-11,Ahmed Ali,Board Game,Toys,East,5,263.33,61.66,308.3,44.97
+TXN0080,2024-08-29,Abdullah Adly,Action Figure,Toys,South,8,818.92,179.13,1433.04,614.12
+TXN0081,2024-06-17,Sophia White,Milk,Food,West,11,3719.87,386.08,4246.88,527.01
+TXN0082,2025-01-16,Maria Garcia,Doll,Toys,West,20,1706.9,150.76,3015.2,1308.3
+TXN0083,2024-12-27,Jane Doe,Sofa,Furniture,West,12,708.28,86.43,1037.16,328.88
+TXN0084,2024-07-17,Abdullah Adly,Toy Car,Toys,Central,6,1453.74,459.79,2758.74,1305.0
+TXN0085,2024-03-06,Ahmed Ali,Tablet,Electronics,East,15,1125.28,147.28,2209.2,1083.92
+TXN0086,2024-07-18,Ahmed Ali,Chair,Furniture,East,6,118.48,27.52,165.12,46.64
+TXN0087,2024-03-02,Chen Wei,Sofa,Furniture,North,9,704.94,89.46,805.14,100.2
+TXN0088,2024-09-10,Jane Doe,Shoes,Clothing,North,12,1686.43,280.41,3364.92,1678.49
+TXN0089,2024-10-18,David Lee,Bread,Food,East,16,2331.25,196.54,3144.64,813.39
+TXN0090,2024-02-28,Chen Wei,Shoes,Clothing,South,20,2516.44,228.43,4568.6,2052.16
+TXN0091,2024-10-31,Chen Wei,Board Game,Toys,Central,8,2456.26,396.46,3171.68,715.42
+TXN0092,2024-05-01,Emily Johnson,Jacket,Clothing,East,18,5561.67,385.16,6932.88,1371.21
+TXN0093,2024-01-28,Ahmed Ali,Chair,Furniture,West,1,199.52,327.5,327.5,127.98
+TXN0094,2025-01-12,Chen Wei,Toy Car,Toys,East,20,2025.36,143.22,2864.4,839.04
+TXN0095,2024-01-30,Sophia White,Action Figure,Toys,Central,16,1885.08,180.61,2889.76,1004.68
+TXN0096,2024-03-01,David Lee,Fruits,Food,Central,18,1003.35,70.33,1265.94,262.59
+TXN0097,2024-05-02,Emily Johnson,Shoes,Clothing,South,17,4573.43,467.34,7944.78,3371.35
+TXN0098,2024-09-18,Chen Wei,Shirt,Clothing,Central,20,2548.52,182.44,3648.8,1100.28
+TXN0099,2024-03-06,Olivia Brown,Laptop,Electronics,South,9,1114.55,233.97,2105.73,991.18
+TXN0100,2024-07-08,Abdullah Adly,Shoes,Clothing,North,8,272.32,47.09,376.72,104.4

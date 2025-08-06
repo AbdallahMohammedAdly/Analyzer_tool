@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background-color: #f4f4f9;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 90%;
+            margin: 20px auto;
+        }
+        .chart-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .chart-container canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        .upload-container {
+            width: 100%;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .upload-container input {
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-container">
+        <input type="file" id="csvUpload" accept=".csv" />
+    </div>
+    <div class="dashboard">
+        <div class="chart-container">
+            <canvas id="salesByRegion"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="categoryRevenue"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="monthlySales"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="topCustomers"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="productQuantity"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="revenueVsCost"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Initial data
+        let salesData = {
+            regions: ['North', 'South', 'East', 'West', 'Central'],
+            salesByRegion: [15000, 18000, 20000, 12000, 16000],
+
+            categories: ['Electronics', 'Furniture', 'Clothing', 'Food', 'Toys'],
+            revenueByCategory: [30000, 20000, 25000, 15000, 18000],
+
+            months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            monthlySales: [12000, 15000, 13000, 14000, 16000, 18000, 20000, 17000, 15000, 19000, 21000, 22000],
+
+            topCustomers: ['John Smith', 'Jane Doe', 'Ahmed Ali', 'Emily Johnson', 'David Lee'],
+            revenueByCustomer: [25000, 22000, 20000, 18000, 15000],
+
+            products: ['Laptop', 'Table', 'Shirt', 'Bread', 'Puzzle'],
+            quantityByProduct: [50, 60, 100, 200, 80],
+
+            costByCategory: [20000, 15000, 18000, 10000, 12000]
+        };
+
+        let charts = {}; // Store chart instances
+
+        // Upload and Parse CSV
+        document.getElementById('csvUpload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const rows = e.target.result.split('\n').map(row => row.split(','));
+                    const headers = rows[0];
+                    const dataRows = rows.slice(1).filter(row => row.length === headers.length);
+
+                    // Replace salesData with new data
+                    salesData = processCSVData(headers, dataRows);
+                    updateCharts();
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        function processCSVData(headers, dataRows) {
+            // Example: Process and map CSV data into salesData structure
+            const newSalesData = {
+                regions: [],
+                salesByRegion: [],
+                categories: [],
+                revenueByCategory: [],
+                months: [],
+                monthlySales: [],
+                topCustomers: [],
+                revenueByCustomer: [],
+                products: [],
+                quantityByProduct: [],
+                costByCategory: []
+            };
+
+            dataRows.forEach(row => {
+                // Example: Parse rows (Customize mapping as per CSV structure)
+                newSalesData.regions.push(row[5]);
+                newSalesData.salesByRegion.push(parseFloat(row[9]));
+
+                newSalesData.categories.push(row[4]);
+                newSalesData.revenueByCategory.push(parseFloat(row[10]));
+
+                newSalesData.months.push(new Date(row[1]).toLocaleString('default', { month: 'short' }));
+                newSalesData.monthlySales.push(parseFloat(row[10]));
+
+                newSalesData.topCustomers.push(row[2]);
+                newSalesData.revenueByCustomer.push(parseFloat(row[10]));
+
+                newSalesData.products.push(row[3]);
+                newSalesData.quantityByProduct.push(parseInt(row[7]));
+
+                newSalesData.costByCategory.push(parseFloat(row[8]));
+            });
+
+            return newSalesData;
+        }
+
+        function updateCharts() {
+            // Update chart instances
+            Object.keys(charts).forEach(chartKey => {
+                const chart = charts[chartKey];
+                if (chart) {
+                    switch (chartKey) {
+                        case 'salesByRegion':
+                            chart.data.labels = salesData.regions;
+                            chart.data.datasets[0].data = salesData.salesByRegion;
+                            break;
+                        case 'categoryRevenue':
+                            chart.data.labels = salesData.categories;
+                            chart.data.datasets[0].data = salesData.revenueByCategory;
+                            break;
+                        case 'monthlySales':
+                            chart.data.labels = salesData.months;
+                            chart.data.datasets[0].data = salesData.monthlySales;
+                            break;
+                        case 'topCustomers':
+                            chart.data.labels = salesData.topCustomers;
+                            chart.data.datasets[0].data = salesData.revenueByCustomer;
+                            break;
+                        case 'productQuantity':
+                            chart.data.labels = salesData.products;
+                            chart.data.datasets[0].data = salesData.quantityByProduct;
+                            break;
+                        case 'revenueVsCost':
+                            chart.data.labels = salesData.categories;
+                            chart.data.datasets[0].data = salesData.revenueByCategory;
+                            chart.data.datasets[1].data = salesData.costByCategory;
+                            break;
+                    }
+                    chart.update();
+                }
+            });
+        }
+
+        // Initialize Charts
+        function initCharts() {
+            const ctxRegion = document.getElementById('salesByRegion').getContext('2d');
+            charts.salesByRegion = new Chart(ctxRegion, {
+                type: 'bar',
+                data: {
+                    labels: salesData.regions,
+                    datasets: [{
+                        label: 'Sales by Region',
+                        data: salesData.salesByRegion,
+                        backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            const ctxCategory = document.getElementById('categoryRevenue').getContext('2d');
+            charts.categoryRevenue = new Chart(ctxCategory, {
+                type: 'pie',
+                data: {
+                    labels: salesData.categories,
+                    datasets: [{
+                        label: 'Revenue by Category',
+                        data: salesData.revenueByCategory,
+                        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            const ctxMonthly = document.getElementById('monthlySales').getContext('2d');
+            charts.monthlySales = new Chart(ctxMonthly, {
+                type: 'line',
+                data: {
+                    labels: salesData.months,
+                    datasets: [{
+                        label: 'Monthly Sales',
+                        data: salesData.monthlySales,
+                        fill: false,
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        tension: 0.1
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            const ctxCustomers = document.getElementById('topCustomers').getContext('2d');
+            charts.topCustomers = new Chart(ctxCustomers, {
+                type: 'bar',
+                data: {
+                    labels: salesData.topCustomers,
+                    datasets: [{
+                        label: 'Top Customers by Revenue',
+                        data: salesData.revenueByCustomer,
+                        backgroundColor: 'rgba(153, 102, 255, 0.5)',
+                        borderColor: 'rgba(153, 102, 255, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            const ctxProducts = document.getElementById('productQuantity').getContext('2d');
+            charts.productQuantity = new Chart(ctxProducts, {
+                type: 'bar',
+                data: {
+                    labels: salesData.products,
+                    datasets: [{
+                        label: 'Quantity by Product',
+                        data: salesData.quantityByProduct,
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            const ctxRevenueCost = document.getElementById('revenueVsCost').getContext('2d');
+            charts.revenueVsCost = new Chart(ctxRevenueCost, {
+                type: 'bar',
+                data: {
+                    labels: salesData.categories,
+                    datasets: [
+                        {
+                            label: 'Net Revenue',
+                            data: salesData.revenueByCategory,
+                            backgroundColor: 'rgba(75, 192, 192, 0.5)'
+                        },
+                        {
+                            label: 'Total Cost',
+                            data: salesData.costByCategory,
+                            backgroundColor: 'rgba(255, 99, 132, 0.5)'
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        initCharts();
+    </script>
+</body>
+</html>
